@@ -684,7 +684,7 @@ $('warnBtn').addEventListener('click',()=>$('warnOverlay').classList.remove('on'
 $('replayWarn').addEventListener('click',()=>$('warnOverlay').classList.add('on'));
 document.addEventListener('keydown',e=>{
   if(curView==='home'){
-    if(e.key==='ArrowRight'){focusCoin=Math.min(4,focusCoin+1);updateCoinFocus();}
+    if(e.key==='ArrowRight'){focusCoin=Math.min(COINS.length-1,focusCoin+1);updateCoinFocus();} /* 실차처럼 양쪽 끝에서 멈춤 */
     if(e.key==='ArrowLeft'){focusCoin=Math.max(0,focusCoin-1);updateCoinFocus();}
     if(e.key==='Enter')COINS[focusCoin].go();
   }else if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();goBack();}
