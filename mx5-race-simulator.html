@@ -1522,6 +1522,29 @@
     .ws-url{ flex-basis:200px; min-height:44px; }
     .ws-status{ white-space:normal; }
     .foot{ display:block; }
+    /* Race 조작 패널이 커맨더 아래 화면 밖으로 밀려 안 보이던 문제:
+       배지를 접어 높이를 확보하고, 패널을 게이지 바로 아래로 올려
+       스크롤 없이 한 화면에 전부 보이게 압축한다 (게이지와 겹치지 않음) */
+    .topstrip h1{ font-size:17px; }
+    .badges{ display:none; }
+    .controls{ order:3; display:flex; flex-direction:column; gap:6px; padding:10px 12px 12px; }
+    .dial-row{ order:4; }
+    .foot{ order:5; }
+    .controls-head{ order:1; margin-bottom:0; flex-wrap:nowrap; }
+    .controls-head h2{ font-size:14px; white-space:nowrap; }
+    .controls-head .status{ font-size:11.5px; text-align:right; }
+    .ctl-btns{ order:2; display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+    .ctl-btn{ padding:6px 4px; font-size:11.5px; min-height:42px; white-space:normal; line-height:1.2; }
+    .sliders{ order:3; grid-template-columns:1fr 1fr; gap:4px 14px; margin-top:2px; }
+    .slider-block:last-child{ grid-column:1 / -1; }
+    .slider-block label{ font-size:12px; margin-bottom:0; }
+    .slider-block label output{ font-size:16px; }
+    .slider-block input[type="range"]{ height:28px; min-height:28px; width:100%; }
+    .slider-block .keys{ display:none; }
+    .ws-row{ order:4; margin-top:2px; padding-top:8px; gap:6px 8px; }
+    .ws-label{ font-size:12px; }
+    .ws-url{ flex-basis:150px; min-height:36px; font-size:12px; }
+    .ws-status{ font-size:11px; }
   }
 </style>
 </head>
