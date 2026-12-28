@@ -813,7 +813,7 @@
   /* ---------- settings ---------- */
   #page-settings{ padding:10px 22px 12px 24px; }
   #page-settings .sub{ margin-bottom:6px; }
-  .set-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px 20px; height:calc(100% - 58px); align-content:start; overflow-y:auto; overflow-x:hidden; scrollbar-width:thin; padding:2px 8px 4px 2px; }
+  .set-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px 20px; height:calc(100% - 58px); align-content:start; overflow-y:auto; overflow-x:hidden; scrollbar-width:thin; padding:8px 10px 10px 8px; margin:-6px -4px 0 -6px; }
   .set-block{ min-width:0; }
   .set-block h3{ margin:0 0 6px; font-size:14px; font-weight:900; }
   .set-block .hint{ color:var(--muted); font-size:12px; margin-top:5px; line-height:1.5; }
@@ -1433,9 +1433,9 @@
   html:not([lang="ko"]) .scan-row .nm{ font-size:13.5px; }
   @media (max-width:720px) and (orientation:portrait){
     body{ height:auto; overflow:visible; }
-    .wrap{ height:auto; min-height:100dvh; padding:12px 10px calc(34px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); gap:10px; }
+    .wrap{ height:auto; min-height:100dvh; padding:12px 18px calc(34px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); gap:10px; }
     .topstrip{ display:flex; }
-    .bezel{ flex:none; padding:8px; border-radius:16px; width:100%; max-width:100%; }
+    .bezel{ flex:none; padding:8px; border-radius:16px; width:100%; max-width:calc(100vw - 36px); margin-left:auto; margin-right:auto; }
     .dial-row{ max-width:100%; }
     .commander{ max-width:100%; margin-left:0; justify-content:center; }
     .cmd-text{ min-width:0; }
