@@ -106,6 +106,46 @@ h1{font-size:20px;font-weight:600;margin-bottom:6px}
 .row .val,.row .chev{flex:none}
 .ecoreset{display:block;margin:4px auto 0;background:rgba(255,255,255,.1);border:1px solid #666;border-radius:6px;color:#fff;font-size:23px;padding:10px 34px;cursor:pointer}
 .toast{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);background:rgba(0,0,0,.85);border:1px solid #777;border-radius:8px;padding:14px 30px;font-size:24px;z-index:50;display:none;white-space:nowrap}
+
+/* commander dial (Race 시뮬레이터와 같은 조작) */
+.commander{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px;flex-wrap:wrap}
+.cmd-text{line-height:1.4}
+.cmd-text b{display:block;font-size:14px;font-weight:900;white-space:nowrap}
+.cmd-text span{display:block;color:#999;font-size:12px;font-weight:700;white-space:nowrap}
+.cmd-cluster{display:grid;flex:none;gap:5px;padding:6px;grid-template-columns:56px 92px 56px;grid-template-rows:32px 72px 44px;border-radius:20px;border:1px solid #343945;background:linear-gradient(180deg,#23262e,#0b0c10 62%,#171a20);box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14)}
+.cmd-console-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px 4px;border-radius:11px;white-space:nowrap;min-height:0;border:1px solid #3a3f4a;background:linear-gradient(180deg,#2b3038,#14161c);color:#dbe3ff;font-size:10.5px;font-weight:900;line-height:1.15;box-shadow:0 6px 14px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.25);-webkit-tap-highlight-color:transparent;user-select:none;cursor:pointer;transition:background .15s,transform .12s,color .15s}
+.cmd-console-btn .cmd-ico{font-size:16px;line-height:1.1}
+.cmd-console-btn .cmd-nav-txt{font-size:15px;letter-spacing:.08em}
+.cmd-console-btn:hover{border-color:rgba(98,199,255,.75);color:#fff}
+.cmd-console-btn:active,.cmd-console-btn.flash{background:linear-gradient(180deg,#c21631,#7a0f20);border-color:#ff7286;color:#fff;transform:translateY(2px)}
+.cmd-push{padding:0;border-radius:12px;min-height:0;border:1px solid #3a3f4a;background:linear-gradient(180deg,#2b3038,#14161c);color:#dbe3ff;font-size:17px;font-weight:900;line-height:1;box-shadow:0 6px 14px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.25);-webkit-tap-highlight-color:transparent;user-select:none;cursor:pointer;transition:background .15s,transform .12s}
+.cmd-push:hover{border-color:rgba(98,199,255,.75);color:#fff}
+.cmd-push:active,.cmd-push.flash{background:linear-gradient(180deg,#c21631,#7a0f20);border-color:#ff7286;color:#fff}
+.cmd-push[data-push="-1"]:active,.cmd-push[data-push="-1"].flash{transform:translateX(-3px)}
+.cmd-push[data-push="1"]:active,.cmd-push[data-push="1"].flash{transform:translateX(3px)}
+.cmd-knob{position:relative;width:72px;height:72px;border-radius:50%;flex:none;justify-self:center;align-self:center;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;background:radial-gradient(circle at 36% 30%,#3c424d,#14161c 72%);box-shadow:0 12px 26px rgba(0,0,0,.65),inset 0 1px 2px rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,0,.7);transition:transform .16s ease-out}
+.cmd-knob:active{cursor:grabbing}
+.cmd-knob:focus-visible{outline:2px solid #62c7ff;outline-offset:3px}
+.cmd-knob.tilt-left{transform:translateX(-8px) rotate(-5deg)}
+.cmd-knob.tilt-right{transform:translateX(8px) rotate(5deg)}
+.cmd-knob.tilt-up{transform:translateY(-8px)}
+.cmd-knob.tilt-down{transform:translateY(8px)}
+.cmd-knob.pressed{transform:scale(.92)}
+.cmd-arrow{position:absolute;z-index:3;pointer-events:none;font-size:10px;line-height:1;color:rgba(219,227,255,.5);transition:color .12s,text-shadow .12s}
+.cmd-arrow.up{top:3px;left:50%;transform:translateX(-50%)}
+.cmd-arrow.down{bottom:3px;left:50%;transform:translateX(-50%)}
+.cmd-arrow.left{left:4px;top:50%;transform:translateY(-50%)}
+.cmd-arrow.right{right:4px;top:50%;transform:translateY(-50%)}
+.cmd-knob.tilt-up .cmd-arrow.up,.cmd-knob.tilt-down .cmd-arrow.down,.cmd-knob.tilt-left .cmd-arrow.left,.cmd-knob.tilt-right .cmd-arrow.right{color:#62c7ff;text-shadow:0 0 9px rgba(98,199,255,.95)}
+.cmd-rotor{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle,transparent 0 58%,rgba(0,0,0,.55) 78%,rgba(255,255,255,.16) 96%,transparent 100%),repeating-conic-gradient(from 0deg,#4a505c 0deg 5deg,#191c22 5deg 10deg);transition:transform .18s ease-out;will-change:transform}
+.cmd-knob.dragging .cmd-rotor{transition:none}
+.cmd-notch{position:absolute;top:4px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#ff5c72;box-shadow:0 0 8px rgba(224,30,55,.95)}
+.cmd-cap{position:absolute;inset:22%;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 36% 30%,#565e6a 0%,#2b3038 58%,#161a20 100%);box-shadow:inset 0 2px 5px rgba(255,255,255,.3),inset 0 -6px 12px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.5)}
+/* 다이얼 포커스: 선택(빨강)과 구분되는 시안 링 */
+.screen .dial-focus{outline:3px solid #62c7ff;outline-offset:2px;box-shadow:0 0 0 5px rgba(98,199,255,.26),0 0 18px rgba(98,199,255,.55);position:relative;z-index:5}
+.screen .row.dial-focus,.screen .tab.dial-focus{outline:none;box-shadow:inset 0 0 0 3px #62c7ff,inset 0 0 22px rgba(98,199,255,.35)}
+.screen .coin.dial-focus{outline:none;box-shadow:none;filter:drop-shadow(0 0 14px rgba(98,199,255,.95))}
+@media (prefers-reduced-motion:reduce){.cmd-knob,.cmd-push,.cmd-rotor{transition:none}}
 </style>
 </head>
 <body>
@@ -176,6 +216,32 @@ h1{font-size:20px;font-weight:600;margin-bottom:6px}
 <div class="dialog"><h2 id="warnTitle"></h2><p id="warnText"></p><button id="warnBtn"></button></div>
 </div>
 <div class="toast" id="toast"></div>
+</div>
+</div>
+
+<div class="commander">
+<div class="cmd-text">
+<b>커맨더 다이얼</b>
+<span>돌리면 항목 이동 · 가운데 선택</span>
+<span>좌우로 밀면 화면·탭 전환</span>
+<span>상하로 밀면 항목 이동 · ↩ 뒤로</span>
+</div>
+<div class="cmd-cluster" role="group" aria-label="커맨더 콘솔 버튼">
+<button type="button" class="cmd-console-btn" id="cmdMusicBtn" aria-label="음악 — 엔터테인먼트 열기"><span class="cmd-ico" aria-hidden="true">♪</span><span>음악</span></button>
+<button type="button" class="cmd-console-btn" id="cmdHomeBtn" aria-label="홈 — 메인 화면으로"><span class="cmd-ico" aria-hidden="true">⌂</span><span>홈</span></button>
+<button type="button" class="cmd-console-btn" id="cmdNavBtn" aria-label="내비게이션 — 나침반 열기"><span class="cmd-nav-txt">NAV</span></button>
+<button type="button" class="cmd-push" id="cmdPushL" data-push="-1" aria-label="다이얼 왼쪽으로 밀기 — 이전 화면·탭">◀</button>
+<div class="cmd-knob" id="cmdKnob" tabindex="0" role="slider" aria-label="커맨더 다이얼 — 돌리면 항목 이동, 상하로 밀면 항목 이동, 좌우로 밀면 화면·탭 전환, 가운데 누르면 선택" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+<div class="cmd-rotor" id="cmdRotor"><span class="cmd-notch" aria-hidden="true"></span></div>
+<div class="cmd-cap" aria-hidden="true"></div>
+<span class="cmd-arrow up" aria-hidden="true">▲</span>
+<span class="cmd-arrow down" aria-hidden="true">▼</span>
+<span class="cmd-arrow left" aria-hidden="true">◀</span>
+<span class="cmd-arrow right" aria-hidden="true">▶</span>
+</div>
+<button type="button" class="cmd-push" id="cmdPushR" data-push="1" aria-label="다이얼 오른쪽으로 밀기 — 다음 화면·탭">▶</button>
+<button type="button" class="cmd-console-btn" id="cmdBackBtn" aria-label="뒤로가기"><span class="cmd-ico" aria-hidden="true">↩</span><span>뒤로</span></button>
+<button type="button" class="cmd-console-btn" id="cmdFavBtn" aria-label="즐겨찾기 열기" style="grid-column:2/4"><span class="cmd-ico" aria-hidden="true">★</span><span>즐겨찾기</span></button>
 </div>
 </div>
 <div class="note" id="footNote"></div>
@@ -683,11 +749,13 @@ document.querySelectorAll('.langbtn[data-lang]').forEach(b=>b.addEventListener('
 $('warnBtn').addEventListener('click',()=>$('warnOverlay').classList.remove('on'));
 $('replayWarn').addEventListener('click',()=>$('warnOverlay').classList.add('on'));
 document.addEventListener('keydown',e=>{
-  if(curView==='home'){
-    if(e.key==='ArrowRight'){focusCoin=Math.min(COINS.length-1,focusCoin+1);updateCoinFocus();} /* 실차처럼 양쪽 끝에서 멈춤 */
-    if(e.key==='ArrowLeft'){focusCoin=Math.max(0,focusCoin-1);updateCoinFocus();}
-    if(e.key==='Enter')COINS[focusCoin].go();
-  }else if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();goBack();}
+  if(e.target.closest&&e.target.closest('.commander,.controls'))return; /* 노브·버튼 자체 키 처리에 맡긴다 */
+  if(e.key==='ArrowDown'){e.preventDefault();dialTiltVertical(1);}
+  else if(e.key==='ArrowUp'){e.preventDefault();dialTiltVertical(-1);}
+  else if(e.key==='ArrowRight'){e.preventDefault();if(!e.repeat)dialPush(1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();if(!e.repeat)dialPush(-1);}
+  else if(e.key==='Enter'){e.preventDefault();if(!e.repeat)dialPress();}
+  else if(e.key==='Escape'||e.key==='Backspace'){e.preventDefault();dialGoBack();}
 });
 function tick(){
   const d=new Date(Date.now()+clockOffsetMin*60000);
@@ -700,7 +768,7 @@ function fit(){
 window.addEventListener('resize',fit);
 $('bgimg').src=IMG.bg; $('ellipseImg').src=IMG.ellipse;
 $('homeIcon').src=IMG.IcnSbHome; $('btIcon').src=IMG.IcnSbBluetooth; $('battIcon').src=IMG.IcnSbBatt_05;
-$('footNote').textContent='재현 범위: 경고 화면, 홈(코인 5개), 엔터테인먼트 소스 전체(FM·AM·Bluetooth·USB 1/2·AUX·CD·Apple CarPlay·Android Auto), 통신(다이얼·연락처·통화기록·문자·메일과 각 상세), 내비게이션(미장착 안내), 애플리케이션(연비 모니터·정비 상세·경고 안내 목록과 상세·운전자 선택·즐겨찾기), 설정 6개 탭의 모든 항목(값 선택·시계 조정·기기 추가·정보·공장 초기화)과 언어 선택. 모든 항목이 화면으로 연결되며, 목록 값·연락처·주파수·연비 수치는 예시 데이터이고 실제 차량의 CAN/전화/내비 연동은 없습니다. 한국어 문자열은 Dict_ko_KR 번역본을 그대로 사용합니다(홈 코인 이름 5개는 일본어판처럼 영어로 표시). 왼쪽 위 ‹ 로 이전 화면으로 돌아가고, 목록은 마우스·터치 드래그로 스크롤됩니다.';
+$('footNote').textContent='재현 범위: 경고 화면, 홈(코인 5개), 엔터테인먼트 소스 전체(FM·AM·Bluetooth·USB 1/2·AUX·CD·Apple CarPlay·Android Auto), 통신(다이얼·연락처·통화기록·문자·메일과 각 상세), 내비게이션(미장착 안내), 애플리케이션(연비 모니터·정비 상세·경고 안내 목록과 상세·운전자 선택·즐겨찾기), 설정 6개 탭의 모든 항목(값 선택·시계 조정·기기 추가·정보·공장 초기화)과 언어 선택. 모든 항목이 화면으로 연결되며, 목록 값·연락처·주파수·연비 수치는 예시 데이터이고 실제 차량의 CAN/전화/내비 연동은 없습니다. 한국어 문자열은 Dict_ko_KR 번역본을 그대로 사용합니다(홈 코인 이름 5개는 일본어판처럼 영어로 표시). 왼쪽 위 ‹ 로 이전 화면으로 돌아가고, 목록은 마우스·터치 드래그로 스크롤됩니다. 아래 커맨더 다이얼을 돌리면 항목 이동, 좌우로 밀면 화면·탭 전환, 가운데를 누르면 선택, ↩는 뒤로가기입니다.';
 tick(); setInterval(tick,10000);
 goHome(); setLang('ko_KR',false);
 const q=new URLSearchParams(location.search);
@@ -727,6 +795,275 @@ else if(scr==='contact'){navigate(()=>showList('com'));navigate(()=>showContact(
 else if(scr==='sms'){navigate(()=>showList('com'));navigate(showSmsInbox);}
 else if(scr==='email'){navigate(()=>showList('com'));navigate(showEmailInbox);}
 if(q.get('warn')!=='0'&&!scr)$('warnOverlay').classList.add('on');
+
+/* ---------------- commander dial ----------------
+   Race 시뮬레이터와 같은 모델:
+     돌리기        = 현재 화면 안 항목 포커스 이동 (홈 코인은 실차처럼 양쪽 끝에서 멈춤)
+     좌우로 밀기   = 설정 탭 전환 / 최상위 목록에서는 옆 메뉴로 / 그 외에는 항목 이동
+     상하로 밀기   = 항목 포커스 위/아래
+     가운데 누르기 = 포커스 항목 선택/실행
+     ↩ 뒤로 / ⌂ 홈 / ♪ 음악 / NAV / ★ 즐겨찾기 콘솔 버튼
+   조작: 노브 원형 드래그(20°마다 한 칸, 놓을 때 반 칸 이상이면 스냅) ·
+         직선 드래그/플릭·바깥 링 클릭·◀▶ 버튼(밀기) · 가운데 캡 클릭(선택) ·
+         화면 위 휠(돌리기), Shift+휠·가로 휠(밀기) · 방향키/Enter/Esc */
+let cmdAngle=0, dialMem={}, dialReady=false;
+const cmdKnob=$('cmdKnob'), cmdRotor=$('cmdRotor');
+function cmdPaint(){
+  cmdRotor.style.transform='rotate('+cmdAngle+'deg)';
+  cmdKnob.setAttribute('aria-valuenow',Math.round((((cmdAngle%360)+360)%360)/3.6));
+}
+function dialKey(){
+  if($('warnOverlay').classList.contains('on'))return 'warn';
+  const tab=document.querySelector('.view.on .tab.on');
+  return curView+':'+$('sbTitle').textContent+':'+(tab?tab.textContent:'');
+}
+function dialItems(){
+  if($('warnOverlay').classList.contains('on'))return [$('warnBtn')];
+  const content=document.querySelectorAll('.view.on .row, .view.on button:not([disabled])');
+  const tabs=document.querySelectorAll('.view.on .tab');
+  return Array.prototype.filter.call(
+    Array.prototype.slice.call(content).concat(Array.prototype.slice.call(tabs)),
+    el=>el.getClientRects().length>0);
+}
+function dialDefaultIdx(items){
+  for(let j=0;j<items.length;j++)
+    if(items[j].classList.contains('preset')&&items[j].classList.contains('on'))return j;
+  for(let k=0;k<items.length;k++)
+    if(items[k].classList.contains('coin')&&items[k].classList.contains('focus'))return k;
+  return 0;
+}
+function dialIdx(key,items){
+  let i=dialMem[key];
+  if(typeof i!=='number'||i<0||i>=items.length)i=dialDefaultIdx(items);
+  return Math.max(0,Math.min(items.length-1,i));
+}
+function dialEnsureVisible(el){
+  const box=el.closest?el.closest('.list'):null;
+  if(!box)return;
+  const br=box.getBoundingClientRect(), er=el.getBoundingClientRect();
+  const scale=box.offsetHeight?br.height/box.offsetHeight:1; /* 화면 축소 비율 보정 */
+  if(er.top<br.top)box.scrollTop-=(br.top-er.top)/scale+4;
+  else if(er.bottom>br.bottom)box.scrollTop+=(er.bottom-br.bottom)/scale+4;
+}
+let dialPainting=false;
+function dialRefresh(){
+  if(!dialReady)return null;
+  dialPainting=true;
+  document.querySelectorAll('#screen .dial-focus').forEach(el=>el.classList.remove('dial-focus'));
+  const items=dialItems();
+  if(!items.length){dialPainting=false;return null;}
+  const key=dialKey(), i=dialIdx(key,items);
+  dialMem[key]=i;
+  const el=items[i];
+  el.classList.add('dial-focus');
+  if(el.classList.contains('coin')){focusCoin=+el.dataset.i;updateCoinFocus();}
+  dialEnsureVisible(el);
+  dialPainting=false;
+  return el;
+}
+function dialStep(dir){
+  const items=dialItems();
+  if(!items.length)return false;
+  const key=dialKey();
+  if(curView==='home'){ /* 홈 코인: 실차처럼 양쪽 끝에서 멈춤 */
+    dialMem[key]=Math.max(0,Math.min(items.length-1,dialIdx(key,items)+dir));
+  }else{
+    dialMem[key]=((dialIdx(key,items)+dir)%items.length+items.length)%items.length;
+  }
+  dialRefresh();
+  return true;
+}
+function dialTurn(dir){cmdAngle+=dir*30;cmdPaint();return dialStep(dir);}
+function dialFlash(el){if(!el)return;el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),190);}
+function dialTilt(dir,cls){
+  cmdKnob.classList.remove('tilt-left','tilt-right','tilt-up','tilt-down');
+  void cmdKnob.offsetWidth;
+  cmdKnob.classList.add(cls);
+  setTimeout(()=>cmdKnob.classList.remove(cls),210);
+}
+function dialTiltVertical(dir){
+  dialTilt(dir,dir<0?'tilt-up':'tilt-down');
+  return dialStep(dir);
+}
+const DIAL_MENUS=[
+  {id:'apps',label:'system.Applications',go:()=>showList('apps')},
+  {id:'ent',label:'system.Entertainment',go:()=>showList('ent')},
+  {id:'com',label:'system.Communication',go:()=>showList('com')},
+  {id:'nav',label:'system.NavigationTitle',go:showNav},
+  {id:'set',label:'system.Settings',go:showSettings},
+];
+function dialOpenMenu(m){navStack=[];curNav=showHome;navigate(m.go);dialRefresh();}
+function dialPush(dir){
+  dialTilt(dir,dir<0?'tilt-left':'tilt-right');
+  dialFlash(dir<0?$('cmdPushL'):$('cmdPushR'));
+  if($('warnOverlay').classList.contains('on'))return false;
+  if(curView==='home')return dialStep(dir); /* 코인 옆으로, 끝에서 멈춤 */
+  const tabs=document.querySelectorAll('.view.on .tab');
+  if(tabs.length){ /* 설정 화면: 좌우 밀기 = 탭 전환 */
+    let ti=0;
+    tabs.forEach((tb,n)=>{if(tb.classList.contains('on'))ti=n;});
+    tabs[(ti+dir+tabs.length)%tabs.length].click();
+    dialRefresh();
+    return true;
+  }
+  if(navStack.length<=1){ /* 최상위 목록: 옆 메뉴로 */
+    const title=$('sbTitle').textContent;
+    const mi=DIAL_MENUS.findIndex(m=>t(m.label)===title);
+    if(mi>=0){
+      dialOpenMenu(DIAL_MENUS[(mi+dir+DIAL_MENUS.length)%DIAL_MENUS.length]);
+      return true;
+    }
+  }
+  return dialStep(dir); /* 상세 화면: 하위 항목 순환 */
+}
+function dialPress(){
+  cmdKnob.classList.add('pressed');
+  setTimeout(()=>cmdKnob.classList.remove('pressed'),170);
+  const el=dialRefresh();
+  if(!el)return false;
+  el.click();
+  dialRefresh();
+  return true;
+}
+function dialGoBack(){
+  dialFlash($('cmdBackBtn'));
+  if($('warnOverlay').classList.contains('on')){$('warnOverlay').classList.remove('on');dialRefresh();return;}
+  goBack();
+  dialRefresh();
+}
+function dialGoHome(){dialFlash($('cmdHomeBtn'));goHome();dialRefresh();}
+function dialMusic(){dialFlash($('cmdMusicBtn'));dialOpenMenu(DIAL_MENUS[1]);}
+function dialGoNav(){dialFlash($('cmdNavBtn'));dialOpenMenu(DIAL_MENUS[3]);}
+function dialFav(){
+  dialFlash($('cmdFavBtn'));
+  dialOpenMenu(DIAL_MENUS[0]);
+  const rows=document.querySelectorAll('#listBox .row');
+  if(rows[4])rows[4].click(); /* 즐겨찾기 행 */
+  dialRefresh();
+}
+$('cmdMusicBtn').addEventListener('click',dialMusic);
+$('cmdHomeBtn').addEventListener('click',dialGoHome);
+$('cmdBackBtn').addEventListener('click',dialGoBack);
+$('cmdNavBtn').addEventListener('click',dialGoNav);
+$('cmdFavBtn').addEventListener('click',dialFav);
+$('cmdPushL').addEventListener('click',()=>dialPush(-1));
+$('cmdPushR').addEventListener('click',()=>dialPush(1));
+
+/* 직접 클릭/탭한 항목으로 다이얼 포커스도 맞춤 (캡처 단계에서 기록) */
+function dialSyncFromEvent(e){
+  const el=e.target.closest?e.target.closest('.row,.tab,button'):null;
+  if(!el||!$('screen').contains(el))return;
+  const items=dialItems(), i=items.indexOf(el);
+  if(i<0)return;
+  dialMem[dialKey()]=i;
+}
+$('screen').addEventListener('click',dialSyncFromEvent,true);
+$('screen').addEventListener('click',()=>dialRefresh());
+/* 화면이 다시 그려지면 포커스 표시를 다시 입힌다 */
+let dialObsTimer=0;
+new MutationObserver(()=>{
+  if(dialPainting)return;
+  clearTimeout(dialObsTimer);
+  dialObsTimer=setTimeout(()=>dialRefresh(),30);
+}).observe($('screen'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+
+/* 화면 위 휠: 세로 = 돌리기, Shift+휠·가로 휠 = 좌우 밀기 */
+let wheelAcc=0,pushAcc=0;
+function onDialWheel(e){
+  if(e.ctrlKey||e.metaKey)return;
+  const push=e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)*1.2;
+  let d=push?(e.shiftKey?(e.deltaY||e.deltaX):e.deltaX):e.deltaY;
+  if(!d)return;
+  if(e.deltaMode===1)d*=16;
+  else if(e.deltaMode===2)d*=400;
+  e.preventDefault();
+  if(push){
+    if(pushAcc&&(pushAcc>0)!==(d>0))pushAcc=0;
+    pushAcc+=d;
+    if(Math.abs(pushAcc)>=40){const pd=pushAcc>0?1:-1;pushAcc=0;dialPush(pd);}
+  }else{
+    if(wheelAcc&&(wheelAcc>0)!==(d>0))wheelAcc=0;
+    wheelAcc+=d;
+    if(Math.abs(wheelAcc)>=40){const dir=wheelAcc>0?1:-1;wheelAcc=0;dialTurn(dir);}
+  }
+}
+$('stage').addEventListener('wheel',onDialWheel,{passive:false});
+document.querySelector('.commander').addEventListener('wheel',onDialWheel,{passive:false});
+
+/* 노브 포인터: 원형 드래그 = 돌리기, 직선 드래그/플릭 = 밀기,
+   가운데 캡 클릭 = 선택, 바깥 링 클릭 = 그 방향으로 밀기 */
+let cmdDrag=null;
+function cmdCenter(){
+  const r=cmdKnob.getBoundingClientRect();
+  return {x:r.left+r.width/2,y:r.top+r.height/2,r:r.width/2};
+}
+function cmdPointerAngle(e){
+  const c=cmdCenter();
+  return Math.atan2(e.clientY-c.y,e.clientX-c.x)*180/Math.PI;
+}
+function cmdPointerDist(e){
+  const c=cmdCenter();
+  return Math.hypot(e.clientX-c.x,e.clientY-c.y);
+}
+cmdKnob.addEventListener('pointerdown',e=>{
+  cmdDrag={id:e.pointerId,last:cmdPointerAngle(e),lastDist:cmdPointerDist(e),
+           acc:0,total:0,startX:e.clientX,startY:e.clientY,stepped:false,moved:0};
+  cmdKnob.classList.add('dragging');
+  try{cmdKnob.setPointerCapture(e.pointerId);}catch(_){}
+  try{cmdKnob.focus({preventScroll:true});}catch(_){}
+  e.preventDefault();
+});
+cmdKnob.addEventListener('pointermove',e=>{
+  if(!cmdDrag||e.pointerId!==cmdDrag.id)return;
+  cmdDrag.moved=Math.max(cmdDrag.moved,Math.hypot(e.clientX-cmdDrag.startX,e.clientY-cmdDrag.startY));
+  const dist=cmdPointerDist(e), a=cmdPointerAngle(e);
+  if(dist<12||cmdDrag.lastDist<12){cmdDrag.last=a;cmdDrag.lastDist=dist;return;}
+  let delta=a-cmdDrag.last;
+  if(delta>180)delta-=360;
+  else if(delta<-180)delta+=360;
+  cmdDrag.last=a;cmdDrag.lastDist=dist;
+  if(!cmdDrag.stepped&&cmdDrag.moved>=22&&Math.abs(cmdDrag.total)<20)return; /* 직선 끌기 = 밀기 */
+  cmdAngle+=delta;cmdPaint();
+  cmdDrag.acc+=delta;cmdDrag.total+=delta;
+  while(cmdDrag.acc>=20){cmdDrag.acc-=20;cmdDrag.stepped=true;dialStep(1);}
+  while(cmdDrag.acc<=-20){cmdDrag.acc+=20;cmdDrag.stepped=true;dialStep(-1);}
+});
+function cmdDragEnd(e){
+  if(!cmdDrag||e.pointerId!==cmdDrag.id)return;
+  const drag=cmdDrag;cmdDrag=null;
+  cmdKnob.classList.remove('dragging');
+  if(e.type!=='pointerup')return;
+  const dx=e.clientX-drag.startX, dy=e.clientY-drag.startY;
+  const adx=Math.abs(dx), ady=Math.abs(dy);
+  if(!drag.stepped&&Math.max(adx,ady)>=18&&Math.max(adx,ady)>Math.min(adx,ady)*1.3){
+    if(adx>ady)dialPush(dx>0?1:-1);
+    else dialTiltVertical(dy>0?1:-1);
+  }else if(Math.abs(drag.acc)>=10){
+    dialStep(drag.acc>0?1:-1); /* 반 칸 이상이면 스냅 */
+  }else if(!drag.stepped&&drag.moved<12){
+    const c=cmdCenter();
+    const relX=(e.clientX-c.x)/c.r, relY=(e.clientY-c.y)/c.r;
+    if(Math.hypot(relX,relY)<=0.58)dialPress();
+    else if(Math.abs(relX)>=Math.abs(relY))dialPush(relX>0?1:-1);
+    else dialTiltVertical(relY>0?1:-1);
+  }
+}
+cmdKnob.addEventListener('pointerup',cmdDragEnd);
+cmdKnob.addEventListener('pointercancel',cmdDragEnd);
+cmdKnob.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();if(!e.repeat)dialPush(-1);}
+  else if(e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();if(!e.repeat)dialPush(1);}
+  else if(e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();dialTiltVertical(-1);}
+  else if(e.key==='ArrowDown'){e.preventDefault();e.stopPropagation();dialTiltVertical(1);}
+  else if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();if(!e.repeat)dialPress();}
+});
+dialReady=true;
+cmdPaint();
+dialRefresh();
+window.__dial={turn:dialTurn,push:dialPush,tilt:dialTiltVertical,press:dialPress,
+               refresh:dialRefresh,items:dialItems,key:dialKey,
+               home:dialGoHome,back:dialGoBack,nav:dialGoNav,music:dialMusic,fav:dialFav};
+
 fit();
 </script>
 </body>
