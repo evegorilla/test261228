@@ -196,12 +196,12 @@ function t(key){ return (STR[lang] && STR[lang][key]) || STR.en_US[key] || key; 
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 
 const COINS = [
- {id:'apps', img:'HomeApps', x:-35, y:216, w:114, h:122, label:'system.Applications', go:()=>navigate(()=>showList('apps'))},
- {id:'ent', img:'HomeAudio', x:105, y:108, w:142, h:152, label:'system.Entertainment', go:()=>navigate(()=>showList('ent'))},
- {id:'com', img:'HomeCom', x:330, y:77, w:142, h:152, label:'system.Communication', go:()=>navigate(()=>showList('com'))},
- {id:'nav', img:'HomeNav', x:549, y:108, w:142, h:152, label:'system.NavigationTitle', go:()=>navigate(showNav)},
- {id:'set', img:'HomeSet', x:721, y:216, w:114, h:122, label:'system.Settings', go:()=>navigate(showSettings)},
-];
+ {id:'apps', img:'HomeApps', x:16, y:216, w:100, h:107, label:'system.Applications', go:()=>navigate(()=>showList('apps'))},
+ {id:'ent', img:'HomeAudio', x:131, y:112, w:128, h:137, label:'system.Entertainment', go:()=>navigate(()=>showList('ent'))},
+ {id:'com', img:'HomeCom', x:330, y:80, w:140, h:150, label:'system.Communication', go:()=>navigate(()=>showList('com'))},
+ {id:'nav', img:'HomeNav', x:541, y:112, w:128, h:137, label:'system.NavigationTitle', go:()=>navigate(showNav)},
+ {id:'set', img:'HomeSet', x:684, y:216, w:100, h:107, label:'system.Settings', go:()=>navigate(showSettings)},
+]; /* 양끝 코인도 화면 안에 온전히 (포커스 확대 포함) */
 let focusCoin = 2;
 function renderCoins(){
   $('coins').innerHTML = COINS.map((c,i)=>
