@@ -884,7 +884,7 @@
   .home-arc{ position:absolute; left:-4%; right:-4%; bottom:6%; width:108%; height:230px; pointer-events:none; }
   .home-arc path{ fill:none; stroke:rgba(215,224,235,.55); stroke-width:2; }
   .home-item{
-    --off:0; --x:0cqw; --y:0px; --s:.5; --disc:clamp(118px,20.5cqw,166px);
+    --off:0; --x:0cqw; --y:0px; --s:.5; --disc:clamp(78px,20.5cqw,166px);
     position:absolute; left:50%; top:42%; width:var(--disc); height:var(--disc);
     margin:0; padding:0; border:none; border-radius:50%; background:transparent;
     transform:translate(-50%,-50%) translateX(var(--x)) translateY(var(--y)) scale(var(--s));
@@ -2511,19 +2511,27 @@
   function selectHome(idx, focusIt){
     homeIdx = Math.max(0, Math.min(HOME.length - 1, idx)); /* 실차처럼 양쪽 끝에서 멈춤 */
     var carouselW = (homeItems[0] && homeItems[0].parentElement && homeItems[0].parentElement.clientWidth) || 800;
-    var discPx = Math.max(118, Math.min(166, carouselW * .205));
+    var discPx = Math.max(78, Math.min(166, carouselW * .205));
+    /* 실차 MainMenuCtrl.css의 고정 아치 배치(800px 기준 중심 x 22/176/401/620/778,
+       y 333/240/209/240/333)를 화면 폭 비율로 옮긴 것. 포커스가 어디든 코인 자리는
+       고정이라 한쪽으로 몰리지 않고, 포커스 코인만 커지며 안쪽·위쪽으로 살짝 이동한다.
+       양끝은 실차처럼 화면 밖으로 잘리지 않게 안쪽으로 당겼다. */
+    var arcX = [-40,-20,0,20,40];       /* 중심 기준 cqw */
+    var arcY = [86,28,-8,28,86];        /* 아치 곡선 높이 px */
+    var baseS = [.66,.82,.82,.82,.66];   /* 실차 끝 코인(114px)이 가운데(142px)보다 작음 */
     homeItems.forEach(function(el, i){
       var off = i - homeIdx; /* 순환 없음: 끝 코인이 반대쪽으로 이어져 오지 않는다 */
       var dist = Math.abs(off);
-      var scale = [1,.80,.62,.50,.42,.36][dist] || .36;
-      var xMap = [0,22,34,41,45,47][dist] || 47;
+      var focused = i === homeIdx;
+      var scale = focused ? 1 : baseS[i];
+      var x = arcX[i] + (focused ? -Math.sign(arcX[i]) * 1.5 : 0);
       var maxX = 50 - (discPx * scale / 2) / carouselW * 100 - 1; /* 코인 전체가 화면 안 */
-      var x = Math.sign(off) * Math.min(xMap, Math.max(0, maxX));
+      x = Math.max(-maxX, Math.min(maxX, x));
       el.style.setProperty("--off", off);
       el.style.setProperty("--x", x + "cqw");
-      el.style.setProperty("--y", ([-20,32,82,108,124,134][dist] || 134) + "px");
+      el.style.setProperty("--y", (arcY[i] - (focused ? 14 : 0)) + "px");
       el.style.setProperty("--s", scale);
-      el.style.zIndex = 10 - dist;
+      el.style.zIndex = focused ? 12 : 10 - dist;
       el.classList.toggle("selected", i===homeIdx);
       el.setAttribute("aria-selected", i===homeIdx ? "true":"false");
     });
